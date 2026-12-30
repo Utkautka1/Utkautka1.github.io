@@ -3,184 +3,290 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DimaSter &amp; DimaSh — Fast Native Linux Terminal + Zero-Dep Rust Shell</title>
-  <meta name="description" content="DimaSter (25.0 MB RSS terminal) and DimaSh (0.85 ms zero-dependency Rust shell): fast, scriptable, independent Linux developer tools with an optional runtime ecosystem." />
+  <title>DimaSter &amp; DimaSh</title>
+  <meta name="description" content="DimaSter (25.0 MB RSS Linux terminal emulator) and DimaSh (0.85 ms zero-dependency Rust shell). Independent tools with an optional runtime contract." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="grid-bg" aria-hidden="true"></div>
-
-  <header class="nav container">
-    <a class="brand" href="#">
-      <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
-      <span class="mono">dimas<span class="muted">::ecosystem</span></span>
-    </a>
-    <nav class="nav-links">
-      <a href="#projects">Projects</a>
-      <a href="#benchmarks">Benchmarks</a>
-      <a href="#ecosystem">Ecosystem</a>
-      <a href="https://github.com/Utkautka1">GitHub</a>
-      <a href="https://gitea.com/Utkautka1">Gitea</a>
-    </nav>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="wordmark" href="#">dimaster &amp; dimash</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#projects">Projects</a>
+        <a href="#benchmarks">Benchmarks</a>
+        <a href="#contract">Contract</a>
+        <a href="https://github.com/Utkautka1">GitHub</a>
+        <a href="https://gitea.com/Utkautka1">Gitea</a>
+      </nav>
+    </div>
   </header>
 
   <main class="container">
     <section class="hero">
-      <div class="eyebrow mono">→ DimaSter v2.3.2 &nbsp;+&nbsp; DimaSh v0.6.2</div>
-      <h1>The fastest native <span class="accent-blue">terminal</span> &amp; <span class="accent-green">shell</span> stack on Linux.</h1>
-      <p class="lead">
-        Two independent Rust projects with zero compile-time coupling. Use either one standalone,
-        or connect them via a thin runtime contract for live theme sync, shared AST guard rules, and diagnostics.
-      </p>
+      <div class="hero-copy">
+        <h1>A Linux terminal and a shell built for low memory and fast startup.</h1>
+        <p class="intro">
+          DimaSter and DimaSh are two separate Rust repositories with no shared dependencies.
+          Run either one on its own, or connect them at runtime for theme syncing, shared
+          AST command guards, and diagnostics.
+        </p>
 
-      <div class="install-box">
-        <div class="install-tabs">
-          <button class="tab active" data-cmd="curl -fsSL https://raw.githubusercontent.com/Utkautka1/DimaSh/main/scripts/install.sh | bash">Install DimaSh</button>
-          <button class="tab" data-cmd="dimaster --setup && dimaster doctor">Setup Ecosystem</button>
-          <button class="tab" data-cmd='dimash guard check --json "rm -rf /"'>Test AST Guard</button>
+        <div class="install">
+          <div class="install-switch" role="tablist" aria-label="Commands">
+            <button class="sw active" role="tab" aria-selected="true" data-cmd="curl -fsSL https://raw.githubusercontent.com/Utkautka1/DimaSh/main/scripts/install.sh | bash">install</button>
+            <button class="sw" role="tab" aria-selected="false" data-cmd="dimaster --setup && dimaster doctor">setup</button>
+            <button class="sw" role="tab" aria-selected="false" data-cmd='dimash guard check --json "rm -rf /"'>guard</button>
+          </div>
+          <div class="cmd-line">
+            <span class="prompt" aria-hidden="true">$</span>
+            <code id="cmd-text">curl -fsSL https://raw.githubusercontent.com/Utkautka1/DimaSh/main/scripts/install.sh | bash</code>
+            <button id="copy-btn" class="copy" type="button">copy</button>
+          </div>
         </div>
-        <div class="install-cmd">
-          <code id="cmd-text">curl -fsSL https://raw.githubusercontent.com/Utkautka1/DimaSh/main/scripts/install.sh | bash</code>
-          <button id="copy-btn" class="copy-btn" type="button">Copy</button>
+
+        <div class="hero-actions">
+          <a class="action primary" href="https://github.com/Utkautka1/DimaSter/releases/latest">Download DimaSter 2.3.2</a>
+          <a class="action" href="https://github.com/Utkautka1/DimaSh/releases/latest">Download DimaSh 0.6.2</a>
         </div>
       </div>
 
-      <div class="cta-row">
-        <a class="btn primary" href="https://github.com/Utkautka1/DimaSter/releases/latest">DimaSter Release</a>
-        <a class="btn secondary" href="https://github.com/Utkautka1/DimaSh/releases/latest">DimaSh Release</a>
-        <a class="btn ghost" href="https://gitea.com/Utkautka1">Gitea Mirrors</a>
-      </div>
+      <aside class="spec-sheet" aria-label="Measured specifications">
+        <div class="spec-head">Measured on Linux x86_64</div>
+        <dl class="spec-list">
+          <div><dt>DimaSter idle RSS</dt><dd>25.0 MB</dd></div>
+          <div><dt>DimaSter VT ASCII</dt><dd>135.7 MiB/s</dd></div>
+          <div><dt>DimaSh cold start</dt><dd>0.848 ms</dd></div>
+          <div><dt>DimaSh idle RSS</dt><dd>4.11 MB</dd></div>
+          <div><dt>DimaSh external crates</dt><dd>0</dd></div>
+          <div><dt>Build profile</dt><dd>fat LTO, native</dd></div>
+        </dl>
+        <p class="spec-note">
+          Memory read from <code>/proc/&lt;pid&gt;/smaps_rollup</code> after 5 seconds idle.
+          VT throughput measured with Criterion.
+        </p>
+      </aside>
     </section>
 
     <section id="projects" class="section">
-      <h2>Two Independent Tools</h2>
-      <div class="cards-2">
-        <article class="card card-blue">
-          <div class="card-head">
-            <div class="glyph blue">&gt;_</div>
-            <div>
-              <h3>DimaSter <span class="pill blue">v2.3.2</span></h3>
-              <p class="mono sub">Native Linux Terminal Emulator · Rust</p>
-            </div>
-          </div>
-          <p class="card-desc">
-            Custom CPU renderer with optional GPU acceleration, Lua 5.4 hot-reload config, Kitty graphics protocol,
-            split panes, frecency folder picker (<code>Ctrl+Shift+G</code>), and built-in TUI tools.
-          </p>
-          <div class="metrics-row">
-            <span class="chip green">25.0 MB RSS idle</span>
-            <span class="chip cyan">135.7 MiB/s ASCII</span>
-            <span class="chip purple">18.8 MB PSS</span>
-          </div>
-          <div class="card-links">
-            <a href="https://github.com/Utkautka1/DimaSter">GitHub →</a>
-            <a href="https://gitea.com/Utkautka1/DimaSter">Gitea →</a>
-            <a href="https://github.com/Utkautka1/DimaSter/discussions">Discussions →</a>
-          </div>
-        </article>
+      <h2>Projects</h2>
 
-        <article class="card card-green">
-          <div class="card-head">
-            <div class="glyph green">λ</div>
-            <div>
-              <h3>DimaSh <span class="pill green">v0.6.2</span></h3>
-              <p class="mono sub">Zero-Dependency Linux Shell · Rust</p>
-            </div>
-          </div>
-          <p class="card-desc">
-            Built from scratch with zero external crate dependencies. Features live syntax highlighting,
-            AST safety guard, hybrid pipelines, native Lua VM, and Fish-style abbreviations.
+      <article class="project-row">
+        <div class="proj-meta">
+          <h3><a href="https://github.com/Utkautka1/DimaSter">DimaSter</a></h3>
+          <span class="version">2.3.2</span>
+        </div>
+        <div class="proj-body">
+          <p>
+            Native Linux terminal emulator with a custom CPU renderer and optional GPU acceleration.
+            Stack-allocated CSI/DCS parameters avoid heap work in the parser hot path.
+            Configured via Lua 5.4 with hot reload, Kitty graphics support, split panes,
+            a frecency directory picker (<code>Ctrl+Shift+G</code>), and built-in TUI utilities.
           </p>
-          <div class="metrics-row">
-            <span class="chip green">0.85 ms cold start</span>
-            <span class="chip purple">4.11 MB RSS idle</span>
-            <span class="chip cyan">0 external crates</span>
+          <div class="proj-links">
+            <a href="https://github.com/Utkautka1/DimaSter">GitHub</a>
+            <a href="https://gitea.com/Utkautka1/DimaSter">Gitea</a>
+            <a href="https://github.com/Utkautka1/DimaSter/releases/latest">Releases</a>
+            <a href="https://github.com/Utkautka1/DimaSter/discussions">Discussions</a>
           </div>
-          <div class="card-links">
-            <a href="https://github.com/Utkautka1/DimaSh">GitHub →</a>
-            <a href="https://gitea.com/Utkautka1/DimaSh">Gitea →</a>
-            <a href="https://github.com/Utkautka1/DimaSh/discussions">Discussions →</a>
+        </div>
+      </article>
+
+      <article class="project-row">
+        <div class="proj-meta">
+          <h3><a href="https://github.com/Utkautka1/DimaSh">DimaSh</a></h3>
+          <span class="version">0.6.2</span>
+        </div>
+        <div class="proj-body">
+          <p>
+            Linux shell written from scratch in Rust with zero external crate dependencies.
+            Includes live syntax highlighting, ghost history suggestions, an AST-based command guard,
+            hybrid pipelines, Fish-style abbreviations, and an embedded Lua VM.
+          </p>
+          <div class="proj-links">
+            <a href="https://github.com/Utkautka1/DimaSh">GitHub</a>
+            <a href="https://gitea.com/Utkautka1/DimaSh">Gitea</a>
+            <a href="https://github.com/Utkautka1/DimaSh/releases/latest">Releases</a>
+            <a href="https://github.com/Utkautka1/DimaSh/discussions">Discussions</a>
           </div>
-        </article>
-      </div>
+        </div>
+      </article>
     </section>
 
     <section id="benchmarks" class="section">
-      <h2>Verified Benchmarks <span class="muted mono small">(release · fat LTO · target-cpu=native)</span></h2>
-      <div class="cards-2">
-        <div class="card">
-          <h3>Terminal Idle Memory (RSS, lower is better)</h3>
-          <div class="bar-list">
-            <div class="bar-row"><span class="label accent-blue">dimaster</span><div class="track"><div class="fill blue" style="width:10%"></div></div><span class="val">25.0 MB</span></div>
-            <div class="bar-row"><span class="label">foot</span><div class="track"><div class="fill muted-bar" style="width:14%"></div></div><span class="val">35.5 MB</span></div>
-            <div class="bar-row"><span class="label">alacritty</span><div class="track"><div class="fill muted-bar" style="width:72%"></div></div><span class="val">178.9 MB</span></div>
-            <div class="bar-row"><span class="label">kitty</span><div class="track"><div class="fill muted-bar" style="width:83%"></div></div><span class="val">206.9 MB</span></div>
-            <div class="bar-row"><span class="label">ghostty</span><div class="track"><div class="fill muted-bar" style="width:100%"></div></div><span class="val">249.9 MB</span></div>
-          </div>
+      <h2>Benchmarks</h2>
+      <p class="section-lead">
+        All binaries built or tested on the same machine with release optimizations.
+        Lower numbers are better.
+      </p>
+
+      <div class="tables">
+        <div class="table-wrap">
+          <h3>Terminal idle memory</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Terminal</th>
+                <th class="num">RSS</th>
+                <th class="num">PSS</th>
+                <th class="bar-col" aria-hidden="true"></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="me">
+                <td>dimaster</td>
+                <td class="num">25.0 MB</td>
+                <td class="num">18.8 MB</td>
+                <td class="bar-col"><span class="bar" style="width:10%"></span></td>
+              </tr>
+              <tr>
+                <td>foot</td>
+                <td class="num">35.5 MB</td>
+                <td class="num">18.9 MB</td>
+                <td class="bar-col"><span class="bar dim" style="width:14%"></span></td>
+              </tr>
+              <tr>
+                <td>alacritty</td>
+                <td class="num">178.9 MB</td>
+                <td class="num">132.0 MB</td>
+                <td class="bar-col"><span class="bar dim" style="width:72%"></span></td>
+              </tr>
+              <tr>
+                <td>kitty</td>
+                <td class="num">206.9 MB</td>
+                <td class="num">156.8 MB</td>
+                <td class="bar-col"><span class="bar dim" style="width:83%"></span></td>
+              </tr>
+              <tr>
+                <td>ghostty</td>
+                <td class="num">249.9 MB</td>
+                <td class="num">192.2 MB</td>
+                <td class="bar-col"><span class="bar dim" style="width:100%"></span></td>
+              </tr>
+            </tbody>
+          </table>
         </div>
 
-        <div class="card">
-          <h3>Shell Cold Start (30 runs, lower is better)</h3>
-          <div class="bar-list">
-            <div class="bar-row"><span class="label accent-green">dimash</span><div class="track"><div class="fill green" style="width:6%"></div></div><span class="val">0.848 ms</span></div>
-            <div class="bar-row"><span class="label">sh</span><div class="track"><div class="fill muted-bar" style="width:7%"></div></div><span class="val">0.965 ms</span></div>
-            <div class="bar-row"><span class="label">bash</span><div class="track"><div class="fill muted-bar" style="width:7.5%"></div></div><span class="val">1.021 ms</span></div>
-            <div class="bar-row"><span class="label">zsh</span><div class="track"><div class="fill muted-bar" style="width:8%"></div></div><span class="val">1.078 ms</span></div>
-            <div class="bar-row"><span class="label">fish</span><div class="track"><div class="fill muted-bar" style="width:100%"></div></div><span class="val">13.955 ms</span></div>
-          </div>
+        <div class="table-wrap">
+          <h3>Shell cold start (30 runs)</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Shell</th>
+                <th class="num">Cold</th>
+                <th class="num">Pipe</th>
+                <th class="bar-col" aria-hidden="true"></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="me">
+                <td>dimash</td>
+                <td class="num">0.848 ms</td>
+                <td class="num">1.908 ms</td>
+                <td class="bar-col"><span class="bar" style="width:6%"></span></td>
+              </tr>
+              <tr>
+                <td>sh</td>
+                <td class="num">0.965 ms</td>
+                <td class="num">2.166 ms</td>
+                <td class="bar-col"><span class="bar dim" style="width:7%"></span></td>
+              </tr>
+              <tr>
+                <td>bash</td>
+                <td class="num">1.021 ms</td>
+                <td class="num">2.131 ms</td>
+                <td class="bar-col"><span class="bar dim" style="width:7.5%"></span></td>
+              </tr>
+              <tr>
+                <td>zsh</td>
+                <td class="num">1.078 ms</td>
+                <td class="num">2.419 ms</td>
+                <td class="bar-col"><span class="bar dim" style="width:8%"></span></td>
+              </tr>
+              <tr>
+                <td>fish</td>
+                <td class="num">13.955 ms</td>
+                <td class="num">15.346 ms</td>
+                <td class="bar-col"><span class="bar dim" style="width:100%"></span></td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
 
-    <section id="ecosystem" class="section">
-      <h2>Thin Runtime Contract</h2>
-      <div class="cards-3">
-        <div class="card">
-          <div class="bar-accent blue"></div>
-          <h3>Live <code>theme.json</code></h3>
-          <p class="card-desc">Switch themes in DimaSter (<code>Ctrl+Shift+K</code>) and DimaSh instantly recolors syntax highlighting, prompt, and <code>FZF_DEFAULT_OPTS</code>.</p>
+    <section id="contract" class="section">
+      <h2>Runtime contract</h2>
+      <div class="contract-grid">
+        <div class="contract-prose">
+          <p>
+            No compile-time coupling exists between the two repositories. Integration happens
+            solely through files, CLI commands, and standard terminal escape sequences:
+          </p>
+          <ul>
+            <li><strong>theme.json</strong> — DimaSter writes the active palette atomically to <code>$XDG_STATE_HOME/dimas/theme.json</code>. DimaSh caches it by <code>mtime</code> and recolors its highlighter, prompt, and <code>FZF_DEFAULT_OPTS</code>.</li>
+            <li><strong>guard check</strong> — DimaSter's <code>paste_guard</code> calls <code>dimash guard check --json</code> (0.65 ms) and falls back to Lua rules if DimaSh is absent.</li>
+            <li><strong>doctor</strong> — <code>dimaster doctor</code> (aliased as <code>dimash doctor</code>) checks binaries, versions, config files, history permissions, and session env.</li>
+            <li><strong>OSC sequences</strong> — <code>OSC 7</code>, <code>OSC 8</code>, <code>OSC 133</code>, and <code>OSC 633</code> keep directory tracking, hyperlinks, and command markers aligned.</li>
+          </ul>
         </div>
-        <div class="card">
-          <div class="bar-accent purple"></div>
-          <h3>Shared AST Guard</h3>
-          <p class="card-desc"><code>paste_guard</code> delegates to <code>dimash guard check --json</code> (0.65 ms) with graceful fallback to Lua rules when standalone.</p>
-        </div>
-        <div class="card">
-          <div class="bar-accent green"></div>
-          <h3>Doctor &amp; Setup</h3>
-          <p class="card-desc"><code>dimaster doctor</code> (or <code>dimash doctor</code>) validates binaries, theme schema, config, history permissions, and session env.</p>
-        </div>
+        <pre class="snippet"><code>$ dimash guard check --json "rm -rf /"
+{
+  "safe": false,
+  "findings": [
+    {
+      "severity": "critical",
+      "rule_id": "guard.mass_delete"
+    }
+  ]
+}
+
+$ dimaster doctor
+[OK] dimaster 2.3.2
+[OK] dimash 0.6.2
+[OK] theme.json valid
+[OK] dimash config present
+[OK] dimash history mode 0600
+[OK] session env contract</code></pre>
       </div>
     </section>
   </main>
 
-  <footer class="container footer">
-    <div class="mono"><span class="live-dot"></span> Built by <a href="https://dmitry-fullstack.vercel.app/">Dmitry (@Utkautka1)</a></div>
-    <div class="footer-links mono">
-      <a href="https://github.com/Utkautka1">GitHub</a>
-      <a href="https://gitea.com/Utkautka1">Gitea</a>
-      <a href="https://t.me/rooting_dev">Telegram</a>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Dmitry (<a href="https://dmitry-fullstack.vercel.app/">Utkautka1</a>)</span>
+      <div class="footer-links">
+        <a href="https://github.com/Utkautka1">GitHub</a>
+        <a href="https://gitea.com/Utkautka1">Gitea</a>
+        <a href="https://t.me/rooting_dev">Telegram</a>
+      </div>
     </div>
   </footer>
 
   <script>
-    const tabs = document.querySelectorAll('.tab');
+    const tabs = document.querySelectorAll('.sw');
     const cmdText = document.getElementById('cmd-text');
     const copyBtn = document.getElementById('copy-btn');
 
     tabs.forEach(tab => {
       tab.addEventListener('click', () => {
-        tabs.forEach(t => t.classList.remove('active'));
+        tabs.forEach(t => {
+          t.classList.remove('active');
+          t.setAttribute('aria-selected', 'false');
+        });
         tab.classList.add('active');
+        tab.setAttribute('aria-selected', 'true');
         cmdText.textContent = tab.dataset.cmd;
-        copyBtn.textContent = 'Copy';
+        copyBtn.textContent = 'copy';
       });
     });
 
     copyBtn.addEventListener('click', async () => {
       await navigator.clipboard.writeText(cmdText.textContent);
-      copyBtn.textContent = 'Copied!';
-      setTimeout(() => (copyBtn.textContent = 'Copy'), 1600);
+      copyBtn.textContent = 'copied';
+      setTimeout(() => (copyBtn.textContent = 'copy'), 1400);
     });
   </script>
 </body>
