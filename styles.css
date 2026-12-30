@@ -310,6 +310,33 @@ h1 {
   border-bottom-color: var(--accent);
 }
 
+/* Editorial screenshots: flat, sharp edges, hairline rule */
+.shots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.shots figure {
+  margin: 0;
+}
+
+.shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+}
+
+.shots figcaption {
+  margin-top: 7px;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  color: var(--dim);
+}
+
 /* Benchmark tables */
 .tables {
   display: grid;
